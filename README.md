@@ -1,31 +1,31 @@
 # Diabin
 
-An app to manage your glucose levesl and insuli intake. I am using an AI model to predict the glucose level of the user at any time with live data of the user's food intake, insulin intake. The AI model gets adapted to the user's biological data each time the user input's their glucose level in the app.
+A planned app for tracking glucose and insulin, with a model that predicts glucose levels between readings.
 
-## App
+## Status: early prototype
 
-The app is developed using flutter and dart. Features includes:
+This repository currently holds the Flutter starter app with a Firebase project configured. **None of the features below are implemented here yet**, and there is no trained model in this repository.
 
-- Log food intake with image recognition
-- Log insulin intake
-- Log glucose level
-- View glucose level prediction graph
-- View food intake history
+## Planned features
 
-## Database
+- Log glucose readings, insulin doses and food intake
+- Recognise food from photos
+- Predict glucose over the day and show it as a graph
+- Adapt predictions to each user as they add readings
+- Later: read glucose without a finger prick, using an IR sensor
 
-The database used is Firebase Firestore.
+The planned stack is Flutter for the app, Firestore for storage, and a PyTorch LSTM + CNN model for prediction.
 
-## AI Model
+## Run it
 
-The architecture used is LSTM and CNN. The model is developed using pytorch. Features includes:
+```
+cd flutter_app
+flutter pub get
+flutter run
+```
 
-- Predict glucose level at any time of the day
-- Adapt to user's biological data
-- Detect food items from image and log it in the app
+Checks: `flutter analyze` and `flutter test`.
 
-## Future Plans
+## Disclaimer
 
-Introduce IR sensor to measure glucose level without pricking the finger and directly log it in the app.
-
-PS: The app is still in development phase. The AI model is still in research phase. Any suggestions and contributions are welcome. :D
+This is a student project, not a medical device. Don't use it to make decisions about insulin or treatment.
